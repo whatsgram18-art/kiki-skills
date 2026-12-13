@@ -1,0 +1,26 @@
+name: bagusin_carousel_qc
+title: Bagusin Carousel Quality Check
+description: Check a Bagusin Instagram carousel for substance, Indonesian score limits and visual rules before it is reported or scheduled.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 2026-12-09T15:27:08Z message:5e3aae0b
+  - 2026-12-09T15:32:10Z message:c586cd21
+  - 2026-12-09T15:57:09Z message:c1f31adc
+  - 2026-12-09T13:06:09Z message:e138d1fc
+  - assistant-msg-52b65280
+  - assistant-msg-5dd06bc0
+  - ig-carousel revision 23cf189b23c1c319b52e124c019c9fa2005b659c4494c5f730895f947d730c16
+  - ig-human revision 1906b05b832127c5701eb39a84f78f5bcd09c24ea011b5d0d59b4888942439aa
+  measurement:
+    proxy_metric_id: user_qc_corrections_per_carousel
+    success_criterion: Zero carousels reported or scheduled without a recorded substance and visual check, and zero user corrections calling content sampah or lacking substance or naming a visual defect, across the window.
+    window_days: 14
+  needs_review: false
+  rationale: 'The user repeatedly corrected the same failure on 2026-12-09: scores above 50 were reported while the content was called sampah, with slides that were titles only and no copy-paste prompt, real example or skill link (messages 5e3aae0b, c586cd21), and the user demanded better QC than their own. The same surface failure recurred in the ChatGPT batch of 22:25 WIB, where slides 4 and 5 of Idea 2 had no prompt or example (message c1f31adc). Visual defects repeated too: the same object on every slide and the logo leaking onto slides 1 to 6 (messages e138d1fc, 41aa5229), plus a file count mismatch of 70 files against a claimed 75 slides. I read ig-carousel (revision 23cf189b) and ig-human (revision 1906b05b): ig-carousel caps slides at 25 words, puts the handle on every slide and runs ig-human, but never requires a concrete step, a copy-paste prompt, a real example or a skill link per slide. ig-human chases PASS at 70 plus with no check below 55, yet Indonesian copy caps near 62 REVIEW while English reaches 94 to 100, so chasing 90 in Indonesian is futile. Neither skill is managed by this loop (learning null), so the fix is one new managed skill that puts substance QC first, reads Indonesian scores against their ceiling, and adds the visual and file checks before any carousel is reported or scheduled.'
+  review_after: 2026-12-24T02:42:36.199170+00:00
+  reviewed_at: 2026-12-10T02:42:36.199170+00:00
+  run_id: sirun_3e2352d2848542cf83eaa9b997d14b17

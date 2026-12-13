@@ -1,0 +1,26 @@
+name: browser_permission_triage
+title: Browser Permission Triage
+description: Stop retry loops when a browser upload, sign-in or approval is denied, by checking the stored permission state before trying again.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-aa5c08e8-8b45-367e-828f-fa51a4b53f82
+  - message:assistant-msg-d27aa86e-465d-bcfb-dde2-052eaeaf2b56
+  - message:assistant-msg-bafbc2e9-9333-5c39-d4a9-bff96fd2b410
+  - message:assistant-msg-70d7c5b0-5f31-a7a8-3fa6-be76c6a13d47
+  - message:3ccf08f9-f3cf-4408-b32e-18fd69a5e53f
+  - 0deb5479-12e9-4393-a2ed-02746dab7cc8
+  - 39618c11-a468-48f9-a962-bb9dde9e8c7e
+  - a87ab12d-1903-43d6-b424-53a0741732a1
+  measurement:
+    proxy_metric_id: permission_denial_retry_count
+    success_criterion: Across the window, zero browser permission or sign-in denial episodes contain more than one retry of the same action before the stored permission or session state is checked and reported, and every denial report names the blocking gate and a path that does not need it. A window with no denial episode is inconclusive rather than a pass.
+    window_days: 14
+  needs_review: false
+  rationale: 'Upload approval was rejected a second, third and fourth time despite the user consenting in chat (assistant-msg-aa5c08e8, assistant-msg-d27aa86e, assistant-msg-bafbc2e9), and only afterwards was the cause found: a stored session Deny for Browser Upload files auto-rejected each attempt before any prompt appeared, and chat approval could not change it (assistant-msg-70d7c5b0). The user then chose verification without photos (message 3ccf08f9). The same shape appears in scheduled work paused on user-only gates for instagram.com and chatgpt.com (work items 0deb5479, 39618c11, a87ab12d) and repeated failed login.advance tool calls in the failure list. Skill search for browser upload permission and approval returned no covering skill, and connector search returned only file storage connectors, so the missing piece is a check-first triage method: stop after the first unexpected denial, inspect stored permission and session state, and offer revoke, wait, manual or no-gate paths instead of retrying. Carousel posting was considered and rejected as a proposal because social_publishing already requires verifying each post went out and bagusin_carousel_qc is inside its measurement window until 2026-12-24.'
+  review_after: 2026-12-27T02:45:18.155898+00:00
+  reviewed_at: 2026-12-13T02:45:18.155898+00:00
+  run_id: sirun_2b9a4d45d4e84fe6a1fc4d90c79b435e
