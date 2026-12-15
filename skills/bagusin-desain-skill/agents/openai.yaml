@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bagusin Desain Skill"
+  short_description: "Riset, ide, dan naskah carousel AI untuk Bagusinid"
+  default_prompt: "Gunakan $bagusin-desain-skill untuk membuat satu carousel Bagusinid dari topik yang saya berikan."
